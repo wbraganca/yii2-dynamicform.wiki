@@ -8,6 +8,7 @@ I have the following code working on my Yii2 Site, and I'm very thank for this w
 I recommend reading ALL of the example before copying the code.
 
 ## Example Image
+Note that the screen shot is cut off along the top.  There are 3 more fields above those that are shown.
 ![Example of Nested Forms](https://cloud.githubusercontent.com/assets/10442348/8072199/b224fba8-0f4d-11e5-9ccd-7bb48c29dd0a.png)
 
 ## FORM code
