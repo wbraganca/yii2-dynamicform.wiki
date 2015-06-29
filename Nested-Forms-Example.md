@@ -446,6 +446,35 @@ protected function saveDeposit($modelDeposit,$modelsPayment,$modelsPaymentLoads 
 }
 ```
 
+The following is the validation code referenced in the above controller
+```php
+    /**
+     * Copied from Model class, validateMultiple function.
+     * This method will validate every model of a Payment.
+     * If the Payment model is NOT voided then it will validate the
+     * multiple models of the Loads.
+     * @param array $modelsPayment the Payment models to be validated
+     * @param array $modelsPaymentLoads PaymentLoads models to be validated.
+     *
+     * @return boolean whether all models are valid. False will be returned if one
+     * or multiple models have validation error.
+     */
+    public static function validateDeposit($modelsPayment, $modelsPaymentLoads)
+    {
+        $valid = true;
+        foreach ($modelsPayment as $i => $modelPayment) {
+            if ($modelPayment->voided) {
+                $valid = $modelPayment->validate() && $valid;
+            } else {
+                $valid = $modelPayment->validate() && $valid;
+                $valid = Model::validateMultiple($modelsPaymentLoads[$i]) && $valid;
+            }
+        }
+
+        return $valid;
+    }
+```
+
 ## depositCreate VIEW code
 I've included the Create file here for those interested in how I styled the panel.
 
