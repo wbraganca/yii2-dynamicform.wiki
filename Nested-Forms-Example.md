@@ -271,9 +271,9 @@ class DynamicForms extends \yii\base\Model
         if ($post && is_array($post)) {
             foreach ($post as $i => $item) {
                 if (isset($item['id']) && !empty($item['id']) && isset($multipleModels[$item['id']])) {
-                    $models[] = $multipleModels[$item['id']];
+                    $models[$i] = $multipleModels[$item['id']];
                 } else {
-                    $models[] = new $modelClass;
+                    $models[$i] = new $modelClass;
                 }
             }
         }
