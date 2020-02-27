@@ -14,7 +14,7 @@ Note that the screen shot is cut off along the top.  There are 3 more fields abo
 ## FORM code
 Starting with the View here, you can see I have three parts to my form.  There is a header from the model Deposit, a parent DynamicForm from the model Payment, and a child/nested DynamicForm from the model PaymentLoads.
 
-```php
+```
 <?php
 
 use yii\helpers\Html;
@@ -231,7 +231,7 @@ In order to make this work, the original Model Class had to be modified.  The fo
 * Changed the initialization of the $post variable to be `$post = empty($data) ? Yii::$app->request->post($formName) : $data[$formName];`
 
 Here is the complete Model Class which I renamed to DynamicForms.
-```php
+```
 <?php
 
 /* 
@@ -288,7 +288,7 @@ class DynamicForms extends \yii\base\Model
 ## CONTROLLER code
 To reuse code between the Create and Update functions, I created an additional function called saveDeposit.  The Create and Update actions call this function to save the data from the DynamicForm.
 
-```php
+```
 public function actionDepositCreate() {
 
     $modelDeposit = new ReceiptDeposits();
@@ -446,39 +446,10 @@ protected function saveDeposit($modelDeposit,$modelsPayment,$modelsPaymentLoads 
 }
 ```
 
-The following is the validation code referenced in the above controller
-```php
-    /**
-     * Copied from Model class, validateMultiple function.
-     * This method will validate every model of a Payment.
-     * If the Payment model is NOT voided then it will validate the
-     * multiple models of the Loads.
-     * @param array $modelsPayment the Payment models to be validated
-     * @param array $modelsPaymentLoads PaymentLoads models to be validated.
-     *
-     * @return boolean whether all models are valid. False will be returned if one
-     * or multiple models have validation error.
-     */
-    public static function validateDeposit($modelsPayment, $modelsPaymentLoads)
-    {
-        $valid = true;
-        foreach ($modelsPayment as $i => $modelPayment) {
-            if ($modelPayment->voided) {
-                $valid = $modelPayment->validate() && $valid;
-            } else {
-                $valid = $modelPayment->validate() && $valid;
-                $valid = Model::validateMultiple($modelsPaymentLoads[$i]) && $valid;
-            }
-        }
-
-        return $valid;
-    }
-```
-
 ## depositCreate VIEW code
 I've included the Create file here for those interested in how I styled the panel.
 
-```php
+```
 <?php
 
 use common\widgets\DataTitles;
